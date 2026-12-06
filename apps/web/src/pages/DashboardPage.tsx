@@ -255,7 +255,7 @@ export const DashboardPage: React.FC = () => {
               description="Call metadata (timestamps and status) will appear here once you make or receive calls."
             />
           ) : (
-            <div className="space-y-2.5">
+            <div className="connectly-scroll max-h-[420px] space-y-2.5 overflow-y-auto pr-1">
               {recentCalls.map((call) => {
                 const others = call.participants.filter((p) => p.userId !== user?.id);
                 const label =

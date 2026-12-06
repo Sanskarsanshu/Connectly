@@ -225,7 +225,7 @@ export const ContactsPage: React.FC = () => {
         </div>
         <Input
           aria-label="Search users by name or exact email"
-          placeholder="Search by display name or exact email (min 2 characters)…"
+          placeholder="Search by display name or exact email…"
           value={searchInput}
           onChange={(e) => setSearchInput(e.target.value)}
         />
@@ -309,14 +309,14 @@ export const ContactsPage: React.FC = () => {
         <div
           role="tablist"
           aria-label="Contact lists"
-          className="inline-flex rounded-xl border border-subtle bg-surface p-1 shadow-card gap-1"
+          className="flex w-full sm:inline-flex sm:w-auto rounded-xl border border-subtle bg-surface p-1 shadow-card gap-1"
         >
           <button
             role="tab"
             type="button"
             aria-selected={activeTab === 'contacts'}
             onClick={() => setActiveTab('contacts')}
-            className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
+            className={`flex-1 sm:flex-initial whitespace-nowrap rounded-lg px-2.5 py-2 text-xs sm:px-4 sm:text-sm font-medium transition-colors ${
               activeTab === 'contacts'
                 ? 'bg-accent text-white'
                 : 'text-ink-secondary hover:text-ink-primary'
@@ -329,7 +329,7 @@ export const ContactsPage: React.FC = () => {
             type="button"
             aria-selected={activeTab === 'requests'}
             onClick={() => setActiveTab('requests')}
-            className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
+            className={`flex-1 sm:flex-initial whitespace-nowrap rounded-lg px-2.5 py-2 text-xs sm:px-4 sm:text-sm font-medium transition-colors ${
               activeTab === 'requests'
                 ? 'bg-accent text-white'
                 : 'text-ink-secondary hover:text-ink-primary'
@@ -342,7 +342,7 @@ export const ContactsPage: React.FC = () => {
             type="button"
             aria-selected={activeTab === 'blocked'}
             onClick={() => setActiveTab('blocked')}
-            className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
+            className={`flex-1 sm:flex-initial whitespace-nowrap rounded-lg px-2.5 py-2 text-xs sm:px-4 sm:text-sm font-medium transition-colors ${
               activeTab === 'blocked'
                 ? 'bg-accent text-white'
                 : 'text-ink-secondary hover:text-ink-primary'
@@ -371,7 +371,7 @@ export const ContactsPage: React.FC = () => {
                 {contacts.map((c) => (
                   <div
                     key={c.id}
-                    className="flex items-center justify-between gap-3 rounded-2xl border border-subtle bg-surface p-4 shadow-card transition-all hover:border-accent/35"
+                    className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between rounded-2xl border border-subtle bg-surface p-4 shadow-card transition-all hover:border-accent/35"
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <Avatar
@@ -388,7 +388,7 @@ export const ContactsPage: React.FC = () => {
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-1.5 shrink-0">
+                    <div className="flex items-center justify-end gap-1.5 shrink-0 border-t border-subtle pt-3 sm:border-t-0 sm:pt-0">
                       <Button
                         size="icon"
                         variant="secondary"
@@ -461,7 +461,7 @@ export const ContactsPage: React.FC = () => {
                   {incoming.map((req) => (
                     <div
                       key={req.id}
-                      className="flex items-center justify-between gap-3 rounded-2xl border border-subtle bg-surface p-3.5 shadow-card"
+                      className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-subtle bg-surface p-3.5 shadow-card"
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         <Avatar name={req.user.name} avatarUrl={req.user.avatarUrl} size="sm" />
@@ -511,7 +511,7 @@ export const ContactsPage: React.FC = () => {
                   {outgoing.map((req) => (
                     <div
                       key={req.id}
-                      className="flex items-center justify-between gap-3 rounded-2xl border border-subtle bg-surface p-3.5 shadow-card"
+                      className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-subtle bg-surface p-3.5 shadow-card"
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         <Avatar name={req.user.name} avatarUrl={req.user.avatarUrl} size="sm" />
@@ -555,7 +555,7 @@ export const ContactsPage: React.FC = () => {
                 {blocked.map((item) => (
                   <div
                     key={item.user.id}
-                    className="flex items-center justify-between gap-3 rounded-2xl border border-subtle bg-surface p-4 shadow-card"
+                    className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-subtle bg-surface p-4 shadow-card"
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <Avatar name={item.user.name} avatarUrl={item.user.avatarUrl} size="sm" />

@@ -50,7 +50,7 @@ const steps = [
 
 export const LandingPage: React.FC = () => {
   return (
-    <div className="min-h-screen bg-[#f5f9f4] text-[#2f2d28]">
+    <div className="min-h-screen overflow-x-hidden bg-[#f5f9f4] text-[#2f2d28]">
       <ColdEmailCrowdHero brand="Connectly" />
 
       {/* Features */}
@@ -133,16 +133,16 @@ export const LandingPage: React.FC = () => {
               </ul>
             </div>
 
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
               <Link
                 to="/register"
-                className="inline-flex h-12 items-center justify-center rounded-xl bg-[#2e7d5b] px-6 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_10px_24px_-10px_rgba(46,125,91,0.75)] transition-all hover:bg-[#256b4c] hover:-translate-y-0.5"
+                className="inline-flex h-12 w-full sm:w-auto whitespace-nowrap items-center justify-center rounded-xl bg-[#2e7d5b] px-6 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_10px_24px_-10px_rgba(46,125,91,0.75)] transition-all hover:bg-[#256b4c] hover:-translate-y-0.5"
               >
                 Create free account
               </Link>
               <Link
                 to="/login"
-                className="inline-flex h-12 items-center justify-center rounded-xl border border-[#37352f]/15 bg-white px-6 text-sm font-medium text-[#2f2d28] transition-colors hover:bg-[#eef5ec]"
+                className="inline-flex h-12 w-full sm:w-auto whitespace-nowrap items-center justify-center rounded-xl border border-[#37352f]/15 bg-white px-6 text-sm font-medium text-[#2f2d28] transition-colors hover:bg-[#eef5ec]"
               >
                 Sign in
               </Link>

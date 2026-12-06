@@ -106,8 +106,8 @@ export const SettingsPage: React.FC = () => {
   };
 
   return (
-    <div className="max-w-2xl space-y-6">
-      <div>
+    <div className="flex h-[calc(100dvh-8.5rem)] md:h-[calc(100dvh-4rem)] max-w-2xl flex-col gap-5">
+      <div className="shrink-0">
         <h1 className="font-serif text-3xl sm:text-4xl font-normal tracking-tight text-ink-primary">
           Settings
         </h1>
@@ -116,7 +116,11 @@ export const SettingsPage: React.FC = () => {
         </p>
       </div>
 
-      {/* Appearance */}
+      <div
+        aria-label="Settings options"
+        className="connectly-scroll min-h-0 flex-1 space-y-5 overflow-y-auto pr-1 pb-2"
+      >
+        {/* Appearance */}
       <section className="rounded-2xl border border-subtle bg-surface p-5 shadow-card space-y-3">
         <h2 className="text-sm font-semibold text-ink-primary">Appearance</h2>
         <div className="flex items-center justify-between gap-4">
@@ -259,6 +263,7 @@ export const SettingsPage: React.FC = () => {
           Delete account
         </Button>
       </section>
+      </div>
 
       <Modal
         open={deleteOpen}

@@ -37,8 +37,8 @@ export const CallsPage: React.FC = () => {
   const totalPages = Math.max(1, Math.ceil(total / 20));
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex h-[calc(100dvh-8.5rem)] md:h-[calc(100dvh-4rem)] flex-col gap-5">
+      <div className="flex shrink-0 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="font-serif text-3xl sm:text-4xl font-normal tracking-tight text-ink-primary">
             Call History
@@ -57,7 +57,7 @@ export const CallsPage: React.FC = () => {
               setScopeFilter(e.target.value as CallScope | 'all');
               setPage(1);
             }}
-            className="rounded-lg border border-subtle bg-surface px-3 py-2 text-sm text-ink-primary"
+            className="rounded-lg border border-subtle bg-surface px-3 py-2 text-base sm:text-sm text-ink-primary"
           >
             <option value="all">All scopes</option>
             <option value="direct">Direct (1-to-1)</option>
@@ -71,7 +71,7 @@ export const CallsPage: React.FC = () => {
               setStatusFilter(e.target.value as CallStatus | 'all');
               setPage(1);
             }}
-            className="rounded-lg border border-subtle bg-surface px-3 py-2 text-sm text-ink-primary"
+            className="rounded-lg border border-subtle bg-surface px-3 py-2 text-base sm:text-sm text-ink-primary"
           >
             <option value="all">All statuses</option>
             <option value="completed">Completed</option>
@@ -83,20 +83,25 @@ export const CallsPage: React.FC = () => {
       </div>
 
       {isLoading ? (
-        <div className="space-y-3">
+        <div className="min-h-0 flex-1 space-y-3 overflow-y-auto">
           <Skeleton className="h-16" />
           <Skeleton className="h-16" />
           <Skeleton className="h-16" />
         </div>
       ) : calls.length === 0 ? (
-        <EmptyState
-          icon={<History className="h-6 w-6" aria-hidden="true" />}
-          title="No matching call records"
-          description="Try clearing your filters or start a call with an accepted contact."
-        />
+        <div className="min-h-0 flex-1">
+          <EmptyState
+            icon={<History className="h-6 w-6" aria-hidden="true" />}
+            title="No matching call records"
+            description="Try clearing your filters or start a call with an accepted contact."
+          />
+        </div>
       ) : (
-        <div className="overflow-hidden rounded-2xl border border-subtle bg-surface shadow-card">
-          <div className="divide-y divide-subtle">
+        <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-subtle bg-surface shadow-card">
+          <div
+            aria-label="Call history log"
+            className="connectly-scroll min-h-0 flex-1 overflow-y-auto divide-y divide-subtle"
+          >
             {calls.map((call) => {
               const others = call.participants.filter((p) => p.userId !== user?.id);
               const title =
@@ -152,7 +157,7 @@ export const CallsPage: React.FC = () => {
       )}
 
       {totalPages > 1 && (
-        <div className="flex items-center justify-between">
+        <div className="flex shrink-0 items-center justify-between">
           <p className="text-xs text-ink-muted">
             Page {page} of {totalPages} ({total} total)
           </p>

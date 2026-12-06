@@ -154,7 +154,7 @@ const CSS = `
 .rch .links a{opacity:.82;transition:opacity .2s}
 .rch .links a:hover{opacity:1}
 .rch .acts{display:flex;align-items:center;gap:8px}
-.rch .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:10px;border:1px solid rgba(55,53,47,.12);background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--ink);font-size:14px;font-weight:500;transition:background .2s,transform .35s cubic-bezier(.3,1.6,.5,1),box-shadow .3s}
+.rch .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:10px;border:1px solid rgba(55,53,47,.12);background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--ink);font-size:14px;font-weight:500;white-space:nowrap;transition:background .2s,transform .35s cubic-bezier(.3,1.6,.5,1),box-shadow .3s}
 .rch .btn:hover{background:#fff}
 .rch .btn.ghost{border-color:transparent;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
 .rch .btn.pri{border-color:transparent;background:var(--route);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 10px 24px -10px rgba(var(--ac),.75)}
@@ -198,6 +198,26 @@ const CSS = `
 .rch .tg.caution{color:#7a5a12;background:#fbf3db}
 .rch .tg.route{color:rgb(28,107,58);background:rgb(219,237,219)}
 .rch .tg.plain{color:rgb(75,74,71);background:rgb(239,239,237)}
+@media (max-width:639px){
+  .rch{min-height:780px}
+  .rch .nav{height:64px}
+  .rch .nav .in{padding:0 14px;gap:8px}
+  .rch .brand{font-size:18px;gap:8px;flex-shrink:0}
+  .rch .brand-mark{width:28px;height:28px;border-radius:8px}
+  .rch .acts{gap:6px;flex-shrink:0}
+  .rch .nav .btn{height:34px;padding:0 11px;font-size:13px;border-radius:9px}
+  .rch .nav .btn.ghost{padding:0 8px}
+  .rch .hero{top:76px;padding:0 16px}
+  .rch .kick{font-size:11px;letter-spacing:.09em}
+  .rch h1{margin-top:12px;font-size:clamp(34px,9.5vw,46px)}
+  .rch .lead{margin-top:14px;font-size:15px;line-height:1.5}
+  .rch .ctas{margin-top:18px;gap:8px;flex-direction:column;align-items:stretch;max-width:300px;margin-left:auto;margin-right:auto}
+  .rch .ctas .btn{height:44px;padding:0 18px;font-size:14.5px;width:100%}
+  .rch .beacon{top:452px;width:52px;height:52px;margin-left:-26px}
+  .rch .compose{top:516px}
+  .rch .crowd{top:560px;height:240px}
+  .rch .cbox,.rch .tbox{max-width:calc(100vw - 24px);overflow:hidden;text-overflow:ellipsis;font-size:12px}
+}
 @media (prefers-reduced-motion:reduce){.rch *{animation:none!important;transition:none!important}}
 `;
 
@@ -238,12 +258,22 @@ export function ColdEmailCrowdHero({
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     let W = root.clientWidth;
     let H = root.clientHeight;
+    let BY = 444;
+    let TOP = 540;
+    let BH = 360;
     const size = () => {
       W = root.clientWidth;
       H = root.clientHeight;
       fx.width = W * dpr;
       fx.height = H * dpr;
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const beaconEl = $('.beacon');
+      const crowdEl = $('.crowd');
+      if (beaconEl) BY = beaconEl.offsetTop + beaconEl.offsetHeight / 2;
+      if (crowdEl) {
+        TOP = crowdEl.offsetTop;
+        BH = crowdEl.offsetHeight || 360;
+      }
     };
     size();
     const ro = new ResizeObserver(size);
@@ -252,9 +282,6 @@ export function ColdEmailCrowdHero({
     const AC = getComputedStyle(root).getPropertyValue('--ac').trim() || '46,125,91';
     const COL = `rgb(${AC})`;
     const al = (o: number) => `rgba(${AC},${o})`;
-    const BY = 444;
-    const TOP = 540;
-    const BH = 360;
 
     const crowd = $('.crowd');
     const P: PeepItem[] = [];

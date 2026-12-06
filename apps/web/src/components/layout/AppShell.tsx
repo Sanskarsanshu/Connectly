@@ -65,9 +65,9 @@ export const AppShell: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-canvas connectly-ambient text-ink-primary flex flex-col md:flex-row">
+    <div className="min-h-screen overflow-x-hidden bg-canvas connectly-ambient text-ink-primary flex flex-col md:flex-row">
       {/* Desktop sidebar */}
-      <aside className="hidden md:flex md:w-64 md:flex-col md:border-r md:border-subtle md:bg-surface/85 md:backdrop-blur-md md:px-4 md:py-5">
+      <aside className="hidden md:sticky md:top-0 md:flex md:h-screen md:w-64 md:shrink-0 md:flex-col md:border-r md:border-subtle md:bg-surface/85 md:backdrop-blur-md md:px-4 md:py-5">
         <div className="flex items-center justify-between px-2">
           <div className="flex items-center gap-2.5">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_8px_18px_-6px_rgba(46,125,91,0.55)]">

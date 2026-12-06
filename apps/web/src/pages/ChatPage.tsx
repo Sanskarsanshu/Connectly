@@ -50,6 +50,20 @@ export const ChatPage: React.FC = () => {
   const [hasOlder, setHasOlder] = useState(false);
   const [loadingOlder, setLoadingOlder] = useState(false);
   const [startingCall, setStartingCall] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia('(min-width: 640px)').matches
+      : true,
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+    const mq = window.matchMedia('(min-width: 640px)');
+    const onChange = (e: MediaQueryListEvent) => setIsDesktop(e.matches);
+    setIsDesktop(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const typingStopTimerRef = useRef<number | null>(null);
@@ -271,7 +285,7 @@ export const ChatPage: React.FC = () => {
                 placeholder="Filter contacts…"
                 value={filterText}
                 onChange={(e) => setFilterText(e.target.value)}
-                className="w-full rounded-lg border border-subtle bg-canvas py-2 pl-9 pr-3 text-sm text-ink-primary placeholder:text-ink-muted focus:border-accent focus:outline-none"
+                className="w-full rounded-lg border border-subtle bg-canvas py-2 pl-9 pr-3 text-base sm:text-sm text-ink-primary placeholder:text-ink-muted focus:border-accent focus:outline-none"
               />
             </div>
           </div>
@@ -514,7 +528,11 @@ export const ChatPage: React.FC = () => {
                   <textarea
                     rows={1}
                     aria-label="Message input"
-                    placeholder="Type a message… (Enter to send, Shift+Enter for new line)"
+                    placeholder={
+                      isDesktop
+                        ? 'Type a message… (Enter to send, Shift+Enter for new line)'
+                        : 'Type a message…'
+                    }
                     value={draft}
                     maxLength={2000}
                     onChange={(e) => handleDraftChange(e.target.value)}
@@ -524,7 +542,7 @@ export const ChatPage: React.FC = () => {
                         void handleSend();
                       }
                     }}
-                    className="max-h-32 min-h-[42px] flex-1 resize-none rounded-xl border border-subtle bg-canvas px-3.5 py-2.5 text-sm text-ink-primary placeholder:text-ink-muted focus:border-accent focus:outline-none"
+                    className="max-h-32 min-h-[42px] flex-1 resize-none rounded-xl border border-subtle bg-canvas px-3.5 py-2.5 text-base sm:text-sm leading-snug text-ink-primary placeholder:text-ink-muted focus:border-accent focus:outline-none"
                   />
                   <Button
                     type="submit"
