@@ -108,14 +108,16 @@ export const SettingsPage: React.FC = () => {
   return (
     <div className="max-w-2xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-ink-primary">Settings</h1>
+        <h1 className="font-serif text-3xl sm:text-4xl font-normal tracking-tight text-ink-primary">
+          Settings
+        </h1>
         <p className="mt-1 text-sm text-ink-secondary">
           Configure privacy, notifications, appearance, and account security.
         </p>
       </div>
 
       {/* Appearance */}
-      <section className="rounded-2xl border border-subtle bg-surface p-5 space-y-3">
+      <section className="rounded-2xl border border-subtle bg-surface p-5 shadow-card space-y-3">
         <h2 className="text-sm font-semibold text-ink-primary">Appearance</h2>
         <div className="flex items-center justify-between gap-4">
           <div>
@@ -144,7 +146,7 @@ export const SettingsPage: React.FC = () => {
       </section>
 
       {/* Privacy */}
-      <section className="rounded-2xl border border-subtle bg-surface p-5 space-y-4">
+      <section className="rounded-2xl border border-subtle bg-surface p-5 shadow-card space-y-4">
         <div className="flex items-center gap-2">
           <Shield className="h-4 w-4 text-accent" aria-hidden="true" />
           <h2 className="text-sm font-semibold text-ink-primary">Privacy</h2>
@@ -159,7 +161,7 @@ export const SettingsPage: React.FC = () => {
           </div>
           <input
             type="checkbox"
-            className="h-4 w-4 accent-indigo-500"
+            className="h-4 w-4 accent-accent"
             checked={user.privacySettings.showOnlineStatus}
             onChange={(e) =>
               void updateSettings({
@@ -178,7 +180,7 @@ export const SettingsPage: React.FC = () => {
           </div>
           <input
             type="checkbox"
-            className="h-4 w-4 accent-indigo-500"
+            className="h-4 w-4 accent-accent"
             checked={user.privacySettings.searchableByName}
             onChange={(e) =>
               void updateSettings({
@@ -190,7 +192,7 @@ export const SettingsPage: React.FC = () => {
       </section>
 
       {/* Notifications */}
-      <section className="rounded-2xl border border-subtle bg-surface p-5 space-y-4">
+      <section className="rounded-2xl border border-subtle bg-surface p-5 shadow-card space-y-4">
         <div className="flex items-center gap-2">
           <Bell className="h-4 w-4 text-accent" aria-hidden="true" />
           <h2 className="text-sm font-semibold text-ink-primary">Notifications</h2>
@@ -203,7 +205,7 @@ export const SettingsPage: React.FC = () => {
           </div>
           <input
             type="checkbox"
-            className="h-4 w-4 accent-indigo-500"
+            className="h-4 w-4 accent-accent"
             checked={user.notificationSettings.inAppEnabled}
             onChange={(e) =>
               void updateSettings({
@@ -234,7 +236,7 @@ export const SettingsPage: React.FC = () => {
       </section>
 
       {/* Privacy & Data Notice */}
-      <section className="rounded-2xl border border-subtle bg-surface p-5 space-y-2">
+      <section className="rounded-2xl border border-subtle bg-surface p-5 shadow-card space-y-2">
         <h2 className="text-sm font-semibold text-ink-primary">Privacy &amp; Data Notice</h2>
         <p className="text-xs leading-relaxed text-ink-secondary">
           Connectly does not record, store, or transcribe call audio, video, or screen shares.
@@ -246,7 +248,7 @@ export const SettingsPage: React.FC = () => {
       </section>
 
       {/* Session & Account Danger Zone */}
-      <section className="rounded-2xl border border-subtle bg-surface p-5 flex flex-wrap items-center justify-between gap-3">
+      <section className="rounded-2xl border border-subtle bg-surface p-5 shadow-card flex flex-wrap items-center justify-between gap-3">
         <Button variant="secondary" loading={signingOut} onClick={() => void handleSignOut()}>
           <LogOut className="h-4 w-4" aria-hidden="true" />
           Sign out

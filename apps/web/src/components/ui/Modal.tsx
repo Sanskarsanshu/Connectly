@@ -44,7 +44,7 @@ export const Modal: React.FC<ModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 dark:bg-black/70 backdrop-blur-sm p-4"
       role="presentation"
       onClick={() => {
         if (!closeDisabled) onClose();
@@ -61,7 +61,7 @@ export const Modal: React.FC<ModalProps> = ({
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h2 id={titleId} className="text-lg font-semibold text-ink-primary">
+            <h2 id={titleId} className="font-serif text-xl font-normal text-ink-primary">
               {title}
             </h2>
             {description && (

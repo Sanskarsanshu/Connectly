@@ -96,7 +96,7 @@ export const DashboardPage: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-ink-primary">
+          <h1 className="font-serif text-3xl sm:text-4xl font-normal tracking-tight text-ink-primary">
             Welcome back, {user?.name}
           </h1>
           <p className="mt-1 text-sm text-ink-secondary">
@@ -120,9 +120,9 @@ export const DashboardPage: React.FC = () => {
 
       {/* Active call resume banner */}
       {activeCall && activeCall.status === 'active' && (
-        <div className="flex flex-col gap-3 rounded-2xl border border-emerald-500/40 bg-emerald-500/10 p-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 rounded-2xl border border-emerald-600/30 bg-emerald-500/10 p-4 shadow-card sm:flex-row sm:items-center sm:justify-between dark:border-emerald-500/40">
           <div>
-            <p className="text-sm font-semibold text-emerald-300">
+            <p className="text-sm font-semibold text-emerald-800 dark:text-emerald-300">
               You have an active {activeCall.scope} {activeCall.callType} call
             </p>
             <p className="text-xs text-ink-secondary">
@@ -173,7 +173,7 @@ export const DashboardPage: React.FC = () => {
           ) : (
             <div className="space-y-3">
               {onlineContacts.length > 0 && (
-                <p className="text-xs font-medium uppercase tracking-wider text-emerald-400">
+                <p className="font-mono text-[11px] font-medium uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
                   Online now ({onlineContacts.length})
                 </p>
               )}
@@ -181,7 +181,7 @@ export const DashboardPage: React.FC = () => {
                 {contacts.slice(0, 6).map((c) => (
                   <div
                     key={c.id}
-                    className="flex items-center justify-between gap-3 rounded-2xl border border-subtle bg-surface p-4"
+                    className="flex items-center justify-between gap-3 rounded-2xl border border-subtle bg-surface p-4 shadow-card transition-all hover:border-accent/35"
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <Avatar
@@ -265,10 +265,10 @@ export const DashboardPage: React.FC = () => {
                 return (
                   <div
                     key={call.id}
-                    className="flex items-center justify-between gap-3 rounded-xl border border-subtle bg-surface p-3.5"
+                    className="flex items-center justify-between gap-3 rounded-2xl border border-subtle bg-surface p-3.5 shadow-card transition-all hover:border-accent/30"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-elevated text-accent">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-accent-tint text-accent">
                         {call.scope === 'group' ? (
                           <Users className="h-4 w-4" aria-hidden="true" />
                         ) : call.callType === 'video' ? (
@@ -279,7 +279,7 @@ export const DashboardPage: React.FC = () => {
                       </div>
                       <div className="min-w-0">
                         <p className="truncate text-sm font-medium text-ink-primary">{label}</p>
-                        <p className="text-xs text-ink-muted">
+                        <p className="font-mono text-[11px] text-ink-muted">
                           {formatRelativeTime(call.createdAt)}
                         </p>
                       </div>

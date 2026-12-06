@@ -204,7 +204,9 @@ export const ContactsPage: React.FC = () => {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-ink-primary">Contacts &amp; Directory</h1>
+        <h1 className="font-serif text-3xl sm:text-4xl font-normal tracking-tight text-ink-primary">
+          Contacts &amp; Directory
+        </h1>
         <p className="mt-1 text-sm text-ink-secondary">
           Search for registered users, manage contact requests, and control who can reach you.
         </p>
@@ -213,7 +215,7 @@ export const ContactsPage: React.FC = () => {
       {/* User Search */}
       <section
         aria-labelledby="directory-search-heading"
-        className="rounded-2xl border border-subtle bg-surface p-5 space-y-4"
+        className="rounded-2xl border border-subtle bg-surface p-5 shadow-card space-y-4"
       >
         <div className="flex items-center gap-2">
           <Search className="h-4 w-4 text-accent" aria-hidden="true" />
@@ -233,7 +235,7 @@ export const ContactsPage: React.FC = () => {
             {searchFetching ? (
               <Skeleton className="h-14" />
             ) : searchError ? (
-              <p role="alert" className="text-sm text-rose-400 py-2">
+              <p role="alert" className="text-sm text-rose-700 dark:text-rose-400 py-2">
                 {searchError instanceof Error
                   ? searchError.message
                   : 'Unable to search users right now.'}
@@ -307,7 +309,7 @@ export const ContactsPage: React.FC = () => {
         <div
           role="tablist"
           aria-label="Contact lists"
-          className="inline-flex rounded-xl border border-subtle bg-surface p-1 gap-1"
+          className="inline-flex rounded-xl border border-subtle bg-surface p-1 shadow-card gap-1"
         >
           <button
             role="tab"
@@ -369,7 +371,7 @@ export const ContactsPage: React.FC = () => {
                 {contacts.map((c) => (
                   <div
                     key={c.id}
-                    className="flex items-center justify-between gap-3 rounded-2xl border border-subtle bg-surface p-4"
+                    className="flex items-center justify-between gap-3 rounded-2xl border border-subtle bg-surface p-4 shadow-card transition-all hover:border-accent/35"
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <Avatar
@@ -431,7 +433,7 @@ export const ContactsPage: React.FC = () => {
                           setConfirmState({ type: 'block', userId: c.id, name: c.name })
                         }
                       >
-                        <Ban className="h-4 w-4 text-rose-400" aria-hidden="true" />
+                        <Ban className="h-4 w-4 text-rose-600 dark:text-rose-400" aria-hidden="true" />
                       </Button>
                     </div>
                   </div>
@@ -459,7 +461,7 @@ export const ContactsPage: React.FC = () => {
                   {incoming.map((req) => (
                     <div
                       key={req.id}
-                      className="flex items-center justify-between gap-3 rounded-xl border border-subtle bg-surface p-3.5"
+                      className="flex items-center justify-between gap-3 rounded-2xl border border-subtle bg-surface p-3.5 shadow-card"
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         <Avatar name={req.user.name} avatarUrl={req.user.avatarUrl} size="sm" />
@@ -509,7 +511,7 @@ export const ContactsPage: React.FC = () => {
                   {outgoing.map((req) => (
                     <div
                       key={req.id}
-                      className="flex items-center justify-between gap-3 rounded-xl border border-subtle bg-surface p-3.5"
+                      className="flex items-center justify-between gap-3 rounded-2xl border border-subtle bg-surface p-3.5 shadow-card"
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         <Avatar name={req.user.name} avatarUrl={req.user.avatarUrl} size="sm" />
@@ -553,7 +555,7 @@ export const ContactsPage: React.FC = () => {
                 {blocked.map((item) => (
                   <div
                     key={item.user.id}
-                    className="flex items-center justify-between gap-3 rounded-xl border border-subtle bg-surface p-4"
+                    className="flex items-center justify-between gap-3 rounded-2xl border border-subtle bg-surface p-4 shadow-card"
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <Avatar name={item.user.name} avatarUrl={item.user.avatarUrl} size="sm" />

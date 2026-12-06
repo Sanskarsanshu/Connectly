@@ -11,9 +11,11 @@ const config: Config = {
         elevated: 'var(--bg-elevated)',
         subtle: 'var(--border-subtle)',
         accent: {
-          DEFAULT: '#6366F1',
-          hover: '#5558E6',
-          blue: '#3B82F6',
+          DEFAULT: '#2e7d5b',
+          hover: '#256b4c',
+          blue: '#3b946e',
+          tint: 'var(--accent-tint)',
+          line: 'var(--accent-line)',
         },
         ink: {
           primary: 'var(--text-primary)',
@@ -23,9 +25,12 @@ const config: Config = {
       },
       fontFamily: {
         sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+        serif: ['"Source Serif 4"', 'ui-serif', 'Georgia', 'serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
       boxShadow: {
-        soft: '0 8px 30px rgba(0, 0, 0, 0.25)',
+        soft: '0 18px 40px -18px rgba(30, 40, 35, 0.24)',
+        card: '0 10px 30px -16px rgba(30, 40, 35, 0.16)',
       },
     },
   },

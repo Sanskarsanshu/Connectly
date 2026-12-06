@@ -3,23 +3,27 @@
 @tailwind utilities;
 
 :root {
-  --bg-canvas: #f5f7fb;
+  --bg-canvas: #f5f9f4;
   --bg-surface: #ffffff;
-  --bg-elevated: #eef2f8;
-  --border-subtle: rgba(15, 23, 42, 0.12);
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
+  --bg-elevated: #eef5ec;
+  --border-subtle: rgba(55, 53, 47, 0.11);
+  --text-primary: #2f2d28;
+  --text-secondary: #54524c;
+  --text-muted: #727069;
+  --accent-tint: #e6f1eb;
+  --accent-line: #cfe4d8;
 }
 
 html.dark {
-  --bg-canvas: #0a0f1e;
-  --bg-surface: #11182c;
-  --bg-elevated: #18223c;
-  --border-subtle: rgba(148, 163, 184, 0.16);
-  --text-primary: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
+  --bg-canvas: #0b1210;
+  --bg-surface: #121c18;
+  --bg-elevated: #182620;
+  --border-subtle: rgba(207, 228, 216, 0.14);
+  --text-primary: #f2f6f3;
+  --text-secondary: #c5d4cc;
+  --text-muted: #8ca196;
+  --accent-tint: rgba(46, 125, 91, 0.22);
+  --accent-line: rgba(46, 125, 91, 0.35);
 }
 
 @layer base {
@@ -36,9 +40,22 @@ html.dark {
   }
 
   *:focus-visible {
-    outline: 2px solid #6366f1;
+    outline: 2px solid #2e7d5b;
     outline-offset: 2px;
   }
+}
+
+.connectly-ambient {
+  background-image:
+    radial-gradient(60% 45% at 10% 0%, rgba(181, 217, 140, 0.18), transparent 70%),
+    radial-gradient(50% 45% at 92% 12%, rgba(198, 228, 241, 0.22), transparent 70%),
+    radial-gradient(45% 40% at 50% 100%, rgba(140, 197, 166, 0.16), transparent 70%);
+}
+
+html.dark .connectly-ambient {
+  background-image:
+    radial-gradient(60% 45% at 10% 0%, rgba(46, 125, 91, 0.16), transparent 70%),
+    radial-gradient(50% 45% at 92% 12%, rgba(59, 148, 110, 0.12), transparent 70%);
 }
 
 @media (prefers-reduced-motion: reduce) {

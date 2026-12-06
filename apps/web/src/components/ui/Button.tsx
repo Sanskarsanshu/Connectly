@@ -9,22 +9,22 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 
 const variantClasses: Record<NonNullable<ButtonProps['variant']>, string> = {
   primary:
-    'bg-gradient-to-r from-accent to-accent-blue text-white hover:brightness-110 shadow-sm border border-transparent',
+    'bg-accent text-white hover:bg-accent-hover shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_10px_24px_-10px_rgba(46,125,91,0.7)] hover:-translate-y-[1px] border border-transparent',
   secondary:
-    'bg-elevated text-ink-primary border border-subtle hover:bg-surface',
+    'bg-surface/90 text-ink-primary border border-subtle hover:bg-elevated shadow-sm',
   ghost:
-    'bg-transparent text-ink-secondary hover:text-ink-primary hover:bg-elevated/70 border border-transparent',
+    'bg-transparent text-ink-secondary hover:text-ink-primary hover:bg-elevated/80 border border-transparent',
   danger:
-    'bg-rose-600 text-white hover:bg-rose-500 border border-transparent',
+    'bg-rose-600 text-white hover:bg-rose-500 shadow-sm border border-transparent',
   success:
-    'bg-emerald-600 text-white hover:bg-emerald-500 border border-transparent',
+    'bg-accent text-white hover:bg-accent-hover shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_10px_24px_-10px_rgba(46,125,91,0.7)] border border-transparent',
 };
 
 const sizeClasses: Record<NonNullable<ButtonProps['size']>, string> = {
   sm: 'h-8 px-3 text-xs rounded-lg gap-1.5',
-  md: 'h-10 px-4 text-sm rounded-lg gap-2',
+  md: 'h-10 px-4 text-sm rounded-xl gap-2',
   lg: 'h-11 px-5 text-sm rounded-xl gap-2',
-  icon: 'h-10 w-10 rounded-lg justify-center',
+  icon: 'h-10 w-10 rounded-xl justify-center',
 };
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(

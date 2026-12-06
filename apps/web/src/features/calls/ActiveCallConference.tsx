@@ -148,7 +148,7 @@ export const ActiveCallConference: React.FC<ActiveCallConferenceProps> = ({
           : 'Disconnected';
 
   return (
-    <div className="flex min-h-[calc(100vh-5rem)] flex-col rounded-2xl border border-subtle bg-surface overflow-hidden">
+    <div className="flex min-h-[calc(100vh-5rem)] flex-col rounded-2xl border border-subtle bg-surface shadow-card overflow-hidden">
       <RoomAudioRenderer />
 
       {/* Top Call Bar */}
@@ -185,12 +185,12 @@ export const ActiveCallConference: React.FC<ActiveCallConferenceProps> = ({
       {(mediaError || controlError) && (
         <div
           role="alert"
-          className="flex items-start gap-3 border-b border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-200"
+          className="flex items-start gap-3 border-b border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-900 dark:text-amber-200"
         >
-          <AlertTriangle className="h-5 w-5 shrink-0 text-amber-400 mt-0.5" aria-hidden="true" />
+          <AlertTriangle className="h-5 w-5 shrink-0 text-amber-700 dark:text-amber-400 mt-0.5" aria-hidden="true" />
           <div className="flex-1">
             <p className="font-medium">{mediaError || controlError}</p>
-            <p className="mt-1 text-xs text-amber-200/80">
+            <p className="mt-1 text-xs text-amber-800/85 dark:text-amber-200/80">
               If you denied permissions, click the camera/lock icon in your browser address bar,
               allow access, and toggle your microphone or camera again.
             </p>
@@ -228,12 +228,12 @@ export const ActiveCallConference: React.FC<ActiveCallConferenceProps> = ({
                   </p>
                   <div className="mt-2 flex items-center gap-2 text-xs text-ink-secondary">
                     {p.isMicrophoneEnabled ? (
-                      <span className="inline-flex items-center gap-1 text-emerald-400">
+                      <span className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400">
                         <Mic className="h-3.5 w-3.5" aria-hidden="true" />
                         {p.isSpeaking ? 'Speaking' : 'Mic on'}
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 text-rose-400">
+                      <span className="inline-flex items-center gap-1 text-rose-700 dark:text-rose-400">
                         <MicOff className="h-3.5 w-3.5" aria-hidden="true" />
                         Muted
                       </span>
@@ -334,9 +334,9 @@ export const ActiveCallConference: React.FC<ActiveCallConferenceProps> = ({
                     {live && (
                       <span className="text-ink-muted">
                         {live.isMicrophoneEnabled ? (
-                          <Mic className="h-3.5 w-3.5 text-emerald-400" aria-label="Mic on" />
+                          <Mic className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" aria-label="Mic on" />
                         ) : (
-                          <MicOff className="h-3.5 w-3.5 text-rose-400" aria-label="Muted" />
+                          <MicOff className="h-3.5 w-3.5 text-rose-700 dark:text-rose-400" aria-label="Muted" />
                         )}
                       </span>
                     )}

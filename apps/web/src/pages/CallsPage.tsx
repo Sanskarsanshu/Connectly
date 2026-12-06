@@ -40,7 +40,9 @@ export const CallsPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-ink-primary">Call History</h1>
+          <h1 className="font-serif text-3xl sm:text-4xl font-normal tracking-tight text-ink-primary">
+            Call History
+          </h1>
           <p className="mt-1 text-sm text-ink-secondary">
             Metadata only (participants, timestamps, and status). No audio or video is ever
             recorded.
@@ -93,7 +95,7 @@ export const CallsPage: React.FC = () => {
           description="Try clearing your filters or start a call with an accepted contact."
         />
       ) : (
-        <div className="overflow-hidden rounded-2xl border border-subtle bg-surface">
+        <div className="overflow-hidden rounded-2xl border border-subtle bg-surface shadow-card">
           <div className="divide-y divide-subtle">
             {calls.map((call) => {
               const others = call.participants.filter((p) => p.userId !== user?.id);
@@ -105,10 +107,10 @@ export const CallsPage: React.FC = () => {
               return (
                 <div
                   key={call.id}
-                  className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between"
+                  className="flex flex-col gap-3 p-4 transition-colors hover:bg-elevated/40 sm:flex-row sm:items-center sm:justify-between"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-elevated text-accent">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-tint text-accent">
                       {call.scope === 'group' ? (
                         <Users className="h-5 w-5" aria-hidden="true" />
                       ) : call.callType === 'video' ? (
@@ -127,7 +129,7 @@ export const CallsPage: React.FC = () => {
                   </div>
 
                   <div className="flex items-center gap-3 shrink-0">
-                    <span className="text-xs text-ink-secondary">
+                    <span className="font-mono text-xs text-ink-secondary">
                       Duration: {formatDuration(call.durationSeconds)}
                     </span>
                     <Badge

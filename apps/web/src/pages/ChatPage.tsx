@@ -242,14 +242,16 @@ export const ChatPage: React.FC = () => {
     <div className="flex h-[calc(100vh-8rem)] md:h-[calc(100vh-4rem)] flex-col gap-4">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-ink-primary">Messages</h1>
+          <h1 className="font-serif text-3xl sm:text-4xl font-normal tracking-tight text-ink-primary">
+            Messages
+          </h1>
           <p className="text-xs text-ink-secondary">
             Private direct messaging with your accepted contacts.
           </p>
         </div>
       </div>
 
-      <div className="grid min-h-0 flex-1 overflow-hidden rounded-2xl border border-subtle bg-surface md:grid-cols-[300px_1fr]">
+      <div className="grid min-h-0 flex-1 overflow-hidden rounded-2xl border border-subtle bg-surface shadow-card md:grid-cols-[300px_1fr]">
         {/* Conversations list (hidden on mobile when a chat is open) */}
         <aside
           aria-label="Conversations"
@@ -451,7 +453,7 @@ export const ChatPage: React.FC = () => {
                 ) : msgError ? (
                   <div
                     role="alert"
-                    className="mx-auto max-w-md rounded-xl border border-rose-500/40 bg-rose-500/10 p-4 text-center text-sm text-rose-300"
+                    className="mx-auto max-w-md rounded-xl border border-rose-500/35 bg-rose-500/10 p-4 text-center text-sm text-rose-700 dark:text-rose-300"
                   >
                     {msgError instanceof Error
                       ? msgError.message
@@ -480,8 +482,8 @@ export const ChatPage: React.FC = () => {
                         >
                           <p className="whitespace-pre-wrap break-words">{msg.body}</p>
                           <div
-                            className={`mt-1 flex items-center justify-end gap-1 text-[10px] ${
-                              isMine ? 'text-indigo-100/80' : 'text-ink-muted'
+                            className={`mt-1 flex items-center justify-end gap-1 font-mono text-[10px] ${
+                              isMine ? 'text-white/80' : 'text-ink-muted'
                             }`}
                           >
                             <span>{formatMessageTime(msg.createdAt)}</span>

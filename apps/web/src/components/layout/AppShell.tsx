@@ -5,8 +5,10 @@ import {
   History,
   Home,
   MessageSquare,
+  Moon,
   Settings,
   ShieldCheck,
+  Sun,
   User,
   Users,
   Video,
@@ -23,6 +25,8 @@ import { useCallStore } from '@/store/useCallStore';
 export const AppShell: React.FC = () => {
   const { user, capabilities } = useAuth();
   const socketConnected = useCallStore((s) => s.socketConnected);
+  const theme = useCallStore((s) => s.theme);
+  const setTheme = useCallStore((s) => s.setTheme);
 
   useRealtimeBridge();
 
@@ -61,22 +65,38 @@ export const AppShell: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-canvas text-ink-primary flex flex-col md:flex-row">
+    <div className="min-h-screen bg-canvas connectly-ambient text-ink-primary flex flex-col md:flex-row">
       {/* Desktop sidebar */}
-      <aside className="hidden md:flex md:w-64 md:flex-col md:border-r md:border-subtle md:bg-surface/90 md:px-4 md:py-5">
-        <div className="flex items-center gap-2.5 px-2">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-accent to-accent-blue text-white shadow-sm">
-            <Video className="h-5 w-5" aria-hidden="true" />
+      <aside className="hidden md:flex md:w-64 md:flex-col md:border-r md:border-subtle md:bg-surface/85 md:backdrop-blur-md md:px-4 md:py-5">
+        <div className="flex items-center justify-between px-2">
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_8px_18px_-6px_rgba(46,125,91,0.55)]">
+              <Video className="h-5 w-5" aria-hidden="true" />
+            </div>
+            <div>
+              <span className="font-serif text-lg font-semibold tracking-tight text-ink-primary">
+                Connectly
+              </span>
+              <p className="text-[11px] text-ink-muted flex items-center gap-1">
+                <ShieldCheck className="h-3 w-3 text-accent" aria-hidden="true" />
+                Private workspace
+              </p>
+            </div>
           </div>
-          <div>
-            <span className="text-base font-semibold tracking-tight text-ink-primary">
-              Connectly
-            </span>
-            <p className="text-[11px] text-ink-muted flex items-center gap-1">
-              <ShieldCheck className="h-3 w-3 text-emerald-400" aria-hidden="true" />
-              Private calling
-            </p>
-          </div>
+
+          <button
+            type="button"
+            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+            aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+            title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
+            className="rounded-lg border border-subtle bg-canvas/80 p-1.5 text-ink-secondary hover:bg-elevated hover:text-ink-primary transition-colors"
+          >
+            {theme === 'dark' ? (
+              <Sun className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <Moon className="h-4 w-4" aria-hidden="true" />
+            )}
+          </button>
         </div>
 
         <nav aria-label="Main navigation" className="mt-7 flex-1 space-y-1">
@@ -88,9 +108,9 @@ export const AppShell: React.FC = () => {
                 to={item.to}
                 end={item.end}
                 className={({ isActive }) =>
-                  `flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${
+                  `flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-medium transition-all ${
                     isActive
-                      ? 'bg-accent/15 text-ink-primary border border-accent/30'
+                      ? 'bg-accent-tint text-[#256b4c] dark:text-[#a6dfc1] border border-accent/25 shadow-sm'
                       : 'text-ink-secondary hover:bg-elevated hover:text-ink-primary border border-transparent'
                   }`
                 }
@@ -100,7 +120,7 @@ export const AppShell: React.FC = () => {
                   {item.label}
                 </span>
                 {item.badge !== undefined && (
-                  <span className="rounded-md bg-accent px-1.5 py-0.5 text-xs font-semibold text-white">
+                  <span className="rounded-full bg-accent px-2 py-0.5 font-mono text-[11px] font-medium text-white">
                     {item.badge}
                   </span>
                 )}
@@ -113,14 +133,14 @@ export const AppShell: React.FC = () => {
           <div className="flex items-center gap-2 px-2 text-xs text-ink-muted">
             <span
               className={`h-2 w-2 rounded-full ${
-                socketConnected ? 'bg-emerald-500' : 'bg-amber-500'
+                socketConnected ? 'bg-accent' : 'bg-amber-500'
               }`}
               aria-hidden="true"
             />
-            <span>{socketConnected ? 'Realtime signaling connected' : 'Signaling reconnecting…'}</span>
+            <span>{socketConnected ? 'Realtime connected' : 'Signaling reconnecting…'}</span>
           </div>
           {user && (
-            <div className="flex items-center gap-3 rounded-xl bg-elevated/70 p-2.5 border border-subtle">
+            <div className="flex items-center gap-3 rounded-xl bg-elevated/80 p-2.5 border border-subtle">
               <Avatar
                 name={user.name}
                 avatarUrl={user.avatarUrl}
@@ -141,7 +161,7 @@ export const AppShell: React.FC = () => {
         {!capabilities.mediaConfigured && (
           <div
             role="status"
-            className="flex items-center justify-center gap-2 border-b border-amber-500/30 bg-amber-500/10 px-4 py-2 text-xs text-amber-300"
+            className="flex items-center justify-center gap-2 border-b border-amber-500/30 bg-amber-500/10 px-4 py-2 text-xs text-amber-800 dark:text-amber-300"
           >
             <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>

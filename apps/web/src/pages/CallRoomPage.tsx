@@ -111,9 +111,9 @@ export const CallRoomPage: React.FC = () => {
 
   if (callError || !call) {
     return (
-      <div className="mx-auto max-w-lg rounded-2xl border border-rose-500/30 bg-surface p-8 text-center">
-        <ShieldAlert className="mx-auto h-10 w-10 text-rose-400" aria-hidden="true" />
-        <h1 className="mt-4 text-lg font-semibold text-ink-primary">Unable to open call</h1>
+      <div className="mx-auto max-w-lg rounded-2xl border border-rose-500/30 bg-surface p-8 shadow-card text-center">
+        <ShieldAlert className="mx-auto h-10 w-10 text-rose-600 dark:text-rose-400" aria-hidden="true" />
+        <h1 className="mt-4 font-serif text-2xl font-normal text-ink-primary">Unable to open call</h1>
         <p className="mt-2 text-sm text-ink-secondary">
           {callError instanceof Error
             ? callError.message
@@ -130,11 +130,11 @@ export const CallRoomPage: React.FC = () => {
   // Call already ended
   if (!isJoinable) {
     return (
-      <div className="mx-auto max-w-lg rounded-2xl border border-subtle bg-surface p-8 text-center">
+      <div className="mx-auto max-w-lg rounded-2xl border border-subtle bg-surface p-8 shadow-card text-center">
         <Badge variant="neutral" className="capitalize">
           Call {call.status}
         </Badge>
-        <h1 className="mt-4 text-xl font-semibold text-ink-primary">Call ended</h1>
+        <h1 className="mt-4 font-serif text-2xl font-normal text-ink-primary">Call ended</h1>
         <p className="mt-2 text-sm text-ink-secondary">
           {call.durationSeconds
             ? `Duration: ${Math.floor(call.durationSeconds / 60)}m ${call.durationSeconds % 60}s`
@@ -155,13 +155,13 @@ export const CallRoomPage: React.FC = () => {
   if (isMediaNotConfigured) {
     const isHost = call.createdBy === user?.id;
     return (
-      <div className="mx-auto max-w-2xl space-y-6 rounded-2xl border border-amber-500/30 bg-surface p-6 sm:p-8">
+      <div className="mx-auto max-w-2xl space-y-6 rounded-2xl border border-amber-500/35 bg-surface p-6 shadow-card sm:p-8">
         <div className="flex items-start gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 text-amber-400">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 text-amber-700 dark:text-amber-400">
             <AlertTriangle className="h-5 w-5" aria-hidden="true" />
           </div>
           <div>
-            <h1 className="text-lg font-semibold text-ink-primary">
+            <h1 className="font-serif text-xl font-normal text-ink-primary">
               LiveKit Media Server Not Configured
             </h1>
             <p className="mt-1 text-sm text-ink-secondary">
@@ -222,9 +222,9 @@ export const CallRoomPage: React.FC = () => {
 
   if (tokenError) {
     return (
-      <div className="mx-auto max-w-lg rounded-2xl border border-rose-500/30 bg-surface p-8 text-center">
-        <AlertTriangle className="mx-auto h-10 w-10 text-rose-400" aria-hidden="true" />
-        <h1 className="mt-4 text-lg font-semibold text-ink-primary">
+      <div className="mx-auto max-w-lg rounded-2xl border border-rose-500/30 bg-surface p-8 shadow-card text-center">
+        <AlertTriangle className="mx-auto h-10 w-10 text-rose-600 dark:text-rose-400" aria-hidden="true" />
+        <h1 className="mt-4 font-serif text-2xl font-normal text-ink-primary">
           Media service unavailable
         </h1>
         <p className="mt-2 text-sm text-ink-secondary">

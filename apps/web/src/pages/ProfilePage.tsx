@@ -45,7 +45,9 @@ export const ProfilePage: React.FC = () => {
   return (
     <div className="max-w-2xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-ink-primary">Profile</h1>
+        <h1 className="font-serif text-3xl sm:text-4xl font-normal tracking-tight text-ink-primary">
+          Profile
+        </h1>
         <p className="mt-1 text-sm text-ink-secondary">
           Manage your public display name and optional avatar shown to your contacts.
         </p>
@@ -53,7 +55,7 @@ export const ProfilePage: React.FC = () => {
 
       <form
         onSubmit={(e) => void handleSave(e)}
-        className="space-y-5 rounded-2xl border border-subtle bg-surface p-6"
+        className="space-y-5 rounded-2xl border border-subtle bg-surface p-6 shadow-card"
       >
         <div className="flex items-center gap-4">
           <Avatar name={name || user.name} avatarUrl={avatarUrl || null} size="xl" />

@@ -18,10 +18,10 @@ type ThemeMode = 'dark' | 'light';
 const typingClearTimers = new Map<string, number>();
 
 function getInitialTheme(): ThemeMode {
-  if (typeof window === 'undefined') return 'dark';
+  if (typeof window === 'undefined') return 'light';
   const stored = window.localStorage.getItem('connectly_theme');
   if (stored === 'light' || stored === 'dark') return stored;
-  return 'dark';
+  return 'light';
 }
 
 function applyThemeClass(theme: ThemeMode): void {

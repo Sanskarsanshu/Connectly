@@ -38,7 +38,7 @@ export const Avatar: React.FC<AvatarProps> = ({
       ) : (
         <div
           aria-hidden="true"
-          className="flex h-full w-full items-center justify-center rounded-xl bg-gradient-to-br from-accent/25 to-accent-blue/25 border border-accent/30 font-semibold text-ink-primary"
+          className="flex h-full w-full items-center justify-center rounded-xl bg-accent-tint border border-accent/25 font-semibold text-[#256b4c] dark:text-[#a6dfc1]"
         >
           {getInitials(name)}
         </div>
@@ -48,7 +48,7 @@ export const Avatar: React.FC<AvatarProps> = ({
           aria-label={isOnline ? 'Approximate status: Online' : 'Approximate status: Offline'}
           title={isOnline ? 'Online (approximate)' : 'Offline'}
           className={`absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-surface ${
-            isOnline ? 'bg-emerald-500' : 'bg-slate-500'
+            isOnline ? 'bg-accent' : 'bg-slate-400 dark:bg-slate-500'
           }`}
         />
       )}
