@@ -1,0 +1,278 @@
+openapi: 3.0.3
+info:
+  title: Connectly API
+  version: 1.0.0
+  description: Private one-to-one and group audio/video calling platform API.
+servers:
+  - url: http://localhost:4000/api/v1
+    description: Local development server
+paths:
+  /health:
+    get:
+      summary: Health & capabilities check
+      responses:
+        '200':
+          description: Service healthy
+        '503':
+          description: Database disconnected
+  /auth/csrf:
+    get:
+      summary: Obtain CSRF double-submit cookie and token
+      responses:
+        '200':
+          description: CSRF token returned
+  /auth/register:
+    post:
+      summary: Register a new user account
+      responses:
+        '201':
+          description: User registered and session cookies set
+        '409':
+          description: Registration conflict
+  /auth/login:
+    post:
+      summary: Authenticate with email and password
+      responses:
+        '200':
+          description: Authenticated and session cookies set
+        '401':
+          description: Invalid credentials
+  /auth/refresh:
+    post:
+      summary: Rotate refresh session and issue a new access cookie
+      responses:
+        '200':
+          description: Session refreshed
+        '401':
+          description: Refresh token missing, expired, or reused
+  /auth/logout:
+    post:
+      summary: Revoke current session and clear cookies
+      responses:
+        '200':
+          description: Logged out
+  /auth/me:
+    get:
+      summary: Get current authenticated user profile and server capabilities
+      responses:
+        '200':
+          description: Authenticated user returned
+        '401':
+          description: Unauthorized
+  /users/search:
+    get:
+      summary: Search active non-blocked users by display name or exact email
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema:
+            type: string
+            minLength: 2
+      responses:
+        '200':
+          description: Matching users with relationship state
+  /users/me:
+    patch:
+      summary: Update profile, privacy settings, or notification settings
+      responses:
+        '200':
+          description: Updated user profile
+    delete:
+      summary: Permanently anonymize and delete current account
+      responses:
+        '200':
+          description: Account deleted
+  /contacts:
+    get:
+      summary: List accepted contacts with approximate online status
+      responses:
+        '200':
+          description: Accepted contacts
+  /contacts/requests:
+    get:
+      summary: List incoming and outgoing pending contact requests
+      responses:
+        '200':
+          description: Pending requests
+    post:
+      summary: Send a contact request
+      responses:
+        '201':
+          description: Contact request created
+  /contacts/requests/{id}:
+    patch:
+      summary: Accept, reject, or cancel a pending contact request
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Request updated
+  /contacts/{userId}:
+    delete:
+      summary: Remove an accepted contact
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Contact removed
+  /blocks/{userId}:
+    post:
+      summary: Block a user
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: User blocked
+    delete:
+      summary: Unblock a user you previously blocked
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: User unblocked
+  /calls:
+    get:
+      summary: List authenticated user's call history (metadata only)
+      responses:
+        '200':
+          description: Paginated call history
+    post:
+      summary: Create a direct or group call after authorization checks
+      responses:
+        '201':
+          description: Call created (or logged as missed if direct recipient is offline)
+        '403':
+          description: Not an accepted contact or blocked
+        '409':
+          description: Caller or recipient busy
+  /calls/active:
+    get:
+      summary: Retrieve current ringing or active call for session restoration
+      responses:
+        '200':
+          description: Active call or null
+  /calls/{callId}:
+    get:
+      summary: Get call metadata (authorized participants only)
+      parameters:
+        - name: callId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Call details
+        '403':
+          description: Forbidden
+  /calls/{callId}/invite:
+    post:
+      summary: Invite additional accepted contacts to an active group call
+      parameters:
+        - name: callId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Participants invited
+  /calls/{callId}/accept:
+    post:
+      summary: Accept an incoming call
+      parameters:
+        - name: callId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Call accepted
+  /calls/{callId}/decline:
+    post:
+      summary: Decline an incoming call
+      parameters:
+        - name: callId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Call declined
+  /calls/{callId}/cancel:
+    post:
+      summary: Cancel an outgoing ringing call (host only)
+      parameters:
+        - name: callId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Call cancelled
+  /calls/{callId}/leave:
+    post:
+      summary: Leave an active call
+      parameters:
+        - name: callId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Left call
+  /calls/{callId}/end:
+    post:
+      summary: End a call for everyone (host only for group calls)
+      parameters:
+        - name: callId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Call ended
+  /calls/{callId}/token:
+    post:
+      summary: Issue a short-lived LiveKit participant access token
+      parameters:
+        - name: callId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Token issued
+        '403':
+          description: Not authorized or blocked
+        '503':
+          description: LiveKit media credentials not configured
+  /webhooks/livekit:
+    post:
+      summary: Receive signed LiveKit room/participant lifecycle webhooks
+      responses:
+        '200':
+          description: Webhook processed

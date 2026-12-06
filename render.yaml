@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: connectly
+    runtime: node
+    plan: free
+    buildCommand: pnpm install --frozen-lockfile && pnpm build && pnpm check:secrets
+    startCommand: pnpm --filter @connectly/api start
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SERVE_WEB_DIST
+        value: "true"
+      - key: USE_IN_MEMORY_DB
+        value: "false"
+      - key: COOKIE_SAME_SITE
+        value: lax
+      - key: MAX_GROUP_PARTICIPANTS
+        value: "8"
+      - key: CALL_RING_TIMEOUT_MS
+        value: "45000"
+      - key: CALL_HISTORY_RETENTION_DAYS
+        value: "90"
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: MONGODB_URI
+        sync: false
+      - key: LIVEKIT_URL
+        sync: false
+      - key: LIVEKIT_API_KEY
+        sync: false
+      - key: LIVEKIT_API_SECRET
+        sync: false

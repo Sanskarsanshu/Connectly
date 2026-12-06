@@ -1,0 +1,41 @@
+{
+  "name": "connectly",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Private audio & video calling platform with explicit contact permissions and LiveKit WebRTC media.",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @connectly/shared build && pnpm --parallel --filter @connectly/api --filter @connectly/web dev",
+    "dev:memory": "pnpm --filter @connectly/shared build && node scripts/dev-memory.mjs",
+    "build": "pnpm --filter @connectly/shared build && pnpm --filter @connectly/api build && pnpm --filter @connectly/web build",
+    "build:prod": "pnpm build && pnpm check:secrets",
+    "start": "pnpm --filter @connectly/api start",
+    "typecheck": "pnpm --filter @connectly/shared typecheck && pnpm --filter @connectly/api typecheck && pnpm --filter @connectly/web typecheck",
+    "lint": "eslint .",
+    "format": "prettier --write \"apps/**/*.{ts,tsx,css}\" \"packages/**/*.ts\" \"*.{json,md,mjs}\"",
+    "test": "pnpm --filter @connectly/shared test && pnpm --filter @connectly/api test && pnpm --filter @connectly/web test",
+    "test:e2e": "playwright test",
+    "seed": "pnpm --filter @connectly/api seed",
+    "check:secrets": "node scripts/check-secrets.mjs"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "mongodb-memory-server"
+    ]
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.22.0",
+    "@playwright/test": "^1.51.1",
+    "eslint": "^9.22.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.19",
+    "globals": "^16.0.0",
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.2",
+    "typescript-eslint": "^8.26.1"
+  }
+}
