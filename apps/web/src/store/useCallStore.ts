@@ -15,6 +15,8 @@ export interface IncomingCallState {
 
 type ThemeMode = 'dark' | 'light';
 
+const typingClearTimers = new Map<string, number>();
+
 function getInitialTheme(): ThemeMode {
   if (typeof window === 'undefined') return 'dark';
   const stored = window.localStorage.getItem('connectly_theme');
@@ -38,10 +40,12 @@ interface CallStoreState {
   outgoingCall: CallDTO | null;
   toasts: ToastItem[];
   socketConnected: boolean;
+  typingByUserId: Record<string, boolean>;
   setTheme: (theme: ThemeMode) => void;
   setIncomingCall: (incoming: IncomingCallState | null) => void;
   setOutgoingCall: (call: CallDTO | null) => void;
   setSocketConnected: (connected: boolean) => void;
+  setUserTyping: (userId: string, isTyping: boolean) => void;
   addToast: (toast: Omit<ToastItem, 'id'>) => void;
   removeToast: (id: string) => void;
   clearCallOverlays: () => void;
@@ -56,6 +60,7 @@ export const useCallStore = create<CallStoreState>((set) => ({
   outgoingCall: null,
   toasts: [],
   socketConnected: false,
+  typingByUserId: {},
   setTheme: (theme) => {
     if (typeof window !== 'undefined') {
       window.localStorage.setItem('connectly_theme', theme);
@@ -66,6 +71,33 @@ export const useCallStore = create<CallStoreState>((set) => ({
   setIncomingCall: (incomingCall) => set({ incomingCall }),
   setOutgoingCall: (outgoingCall) => set({ outgoingCall }),
   setSocketConnected: (socketConnected) => set({ socketConnected }),
+  setUserTyping: (userId, isTyping) => {
+    const existing = typingClearTimers.get(userId);
+    if (existing !== undefined && typeof window !== 'undefined') {
+      window.clearTimeout(existing);
+      typingClearTimers.delete(userId);
+    }
+
+    set((state) => ({
+      typingByUserId: {
+        ...state.typingByUserId,
+        [userId]: isTyping,
+      },
+    }));
+
+    if (isTyping && typeof window !== 'undefined') {
+      const timer = window.setTimeout(() => {
+        typingClearTimers.delete(userId);
+        set((state) => ({
+          typingByUserId: {
+            ...state.typingByUserId,
+            [userId]: false,
+          },
+        }));
+      }, 4000);
+      typingClearTimers.set(userId, timer);
+    }
+  },
   addToast: (toast) => {
     const id = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
     set((state) => ({ toasts: [...state.toasts.slice(-4), { ...toast, id }] }));

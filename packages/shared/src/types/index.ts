@@ -116,6 +116,22 @@ export interface LiveKitTokenDTO {
   expiresAt: string;
 }
 
+export interface ChatMessageDTO {
+  id: string;
+  conversationKey: string;
+  senderId: string;
+  recipientId: string;
+  body: string;
+  readAt: string | null;
+  createdAt: string;
+}
+
+export interface ChatConversationSummary {
+  peer: ContactSummary;
+  lastMessage: ChatMessageDTO | null;
+  unreadCount: number;
+}
+
 export interface ApiSuccess<T> {
   success: true;
   data: T;
@@ -154,11 +170,19 @@ export interface ServerToClientEvents {
   'call:participant-left': (payload: { callId: string; userId: string; call: CallDTO }) => void;
   'notification:new': (payload: {
     id: string;
-    type: 'info' | 'contact' | 'call';
+    type: 'info' | 'contact' | 'call' | 'chat';
     title: string;
     body: string;
     createdAt: string;
   }) => void;
+  'chat:message': (payload: { message: ChatMessageDTO; sender: PublicUser }) => void;
+  'chat:read': (payload: {
+    conversationKey: string;
+    readerId: string;
+    peerId: string;
+    readAt: string;
+  }) => void;
+  'chat:typing': (payload: { userId: string; isTyping: boolean }) => void;
 }
 
 export interface ClientToServerEvents {
@@ -186,4 +210,5 @@ export interface ClientToServerEvents {
     payload: { callId: string },
     ack?: (res: { ok: boolean; call?: CallDTO; error?: string }) => void,
   ) => void;
+  'chat:typing': (payload: { recipientId: string; isTyping: boolean }) => void;
 }

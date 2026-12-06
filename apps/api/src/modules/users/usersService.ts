@@ -8,6 +8,7 @@ import {
   RelationshipModel,
   type IRelationship,
 } from '../../models/Relationship.js';
+import { MessageModel } from '../../models/Message.js';
 import { SessionModel } from '../../models/Session.js';
 import { toPublicUser, toSelfUser, UserModel, type IUser } from '../../models/User.js';
 import { presenceManager } from '../../realtime/presenceManager.js';
@@ -172,6 +173,10 @@ export async function deleteMyAccount(userId: string, password: string): Promise
 
   await RelationshipModel.deleteMany({
     $or: [{ userA: user._id }, { userB: user._id }],
+  });
+
+  await MessageModel.deleteMany({
+    $or: [{ senderId: user._id }, { recipientId: user._id }],
   });
 
   for (const cid of contactIds) {

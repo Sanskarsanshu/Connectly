@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   Ban,
   Check,
   Clock,
+  MessageSquare,
   Phone,
   Search,
   ShieldOff,
@@ -25,6 +27,7 @@ import { Input } from '@/components/ui/Input';
 type Tab = 'contacts' | 'requests' | 'blocked';
 
 export const ContactsPage: React.FC = () => {
+  const navigate = useNavigate();
   const queryClient = useQueryClient();
   const addToast = useCallStore((s) => s.addToast);
   const setOutgoingCall = useCallStore((s) => s.setOutgoingCall);
@@ -384,6 +387,14 @@ export const ContactsPage: React.FC = () => {
                     </div>
 
                     <div className="flex items-center gap-1.5 shrink-0">
+                      <Button
+                        size="icon"
+                        variant="secondary"
+                        aria-label={`Chat with ${c.name}`}
+                        onClick={() => navigate(`/chat/${c.id}`)}
+                      >
+                        <MessageSquare className="h-4 w-4" aria-hidden="true" />
+                      </Button>
                       <Button
                         size="icon"
                         variant="secondary"

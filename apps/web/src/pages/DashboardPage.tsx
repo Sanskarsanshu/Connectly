@@ -4,6 +4,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   ArrowRight,
   Clock,
+  MessageSquare,
   Phone,
   PhoneCall,
   Search,
@@ -197,6 +198,14 @@ export const DashboardPage: React.FC = () => {
                       </div>
                     </div>
                     <div className="flex items-center gap-1.5 shrink-0">
+                      <Button
+                        variant="secondary"
+                        size="icon"
+                        aria-label={`Chat with ${c.name}`}
+                        onClick={() => navigate(`/chat/${c.id}`)}
+                      >
+                        <MessageSquare className="h-4 w-4" aria-hidden="true" />
+                      </Button>
                       <Button
                         variant="secondary"
                         size="icon"

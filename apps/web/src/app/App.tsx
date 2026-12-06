@@ -10,6 +10,7 @@ import { GuestRoute, ProtectedRoute } from '@/components/layout/RouteGuards';
 import { ToastContainer } from '@/components/ui/ToastContainer';
 import { CallRoomPage } from '@/pages/CallRoomPage';
 import { CallsPage } from '@/pages/CallsPage';
+import { ChatPage } from '@/pages/ChatPage';
 import { ContactsPage } from '@/pages/ContactsPage';
 import { DashboardPage } from '@/pages/DashboardPage';
 import { LoginPage } from '@/pages/LoginPage';
@@ -53,6 +54,8 @@ export const App: React.FC = () => {
             <Route element={<AppShell />}>
               <Route path="/" element={<DashboardPage />} />
               <Route path="/contacts" element={<ContactsPage />} />
+              <Route path="/chat" element={<ChatPage />} />
+              <Route path="/chat/:userId" element={<ChatPage />} />
               <Route path="/calls" element={<CallsPage />} />
               <Route path="/profile" element={<ProfilePage />} />
               <Route path="/settings" element={<SettingsPage />} />

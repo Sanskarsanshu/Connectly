@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
-import type { CallDTO, PublicUser } from '@connectly/shared';
+import type { CallDTO, ChatMessageDTO, PublicUser } from '@connectly/shared';
 import { callsApi } from '@/lib/api';
 import { connectSocket, disconnectSocket } from '@/lib/socket';
 import { useBrowserNotifications } from '@/hooks/useBrowserNotifications';
@@ -162,6 +162,23 @@ export function useRealtimeBridge() {
       }
     };
 
+    const onChatMessage = ({ message }: { message: ChatMessageDTO; sender: PublicUser }) => {
+      const peerId = message.senderId === user.id ? message.recipientId : message.senderId;
+      useCallStore.getState().setUserTyping(message.senderId, false);
+      void queryClient.invalidateQueries({ queryKey: ['chat', 'conversations'] });
+      void queryClient.invalidateQueries({ queryKey: ['chat', 'messages', peerId] });
+    };
+
+    const onChatRead = ({ readerId, peerId }: { readerId: string; peerId: string }) => {
+      const otherId = readerId === user.id ? peerId : readerId;
+      void queryClient.invalidateQueries({ queryKey: ['chat', 'conversations'] });
+      void queryClient.invalidateQueries({ queryKey: ['chat', 'messages', otherId] });
+    };
+
+    const onChatTyping = ({ userId: typingUserId, isTyping }: { userId: string; isTyping: boolean }) => {
+      useCallStore.getState().setUserTyping(typingUserId, isTyping);
+    };
+
     socket.on('connect', onConnect);
     socket.on('disconnect', onDisconnect);
     socket.on('presence:update', onPresenceUpdate);
@@ -175,6 +192,9 @@ export function useRealtimeBridge() {
     socket.on('call:participant-joined', onCallParticipantChange);
     socket.on('call:participant-left', onCallParticipantChange);
     socket.on('notification:new', onNotification);
+    socket.on('chat:message', onChatMessage);
+    socket.on('chat:read', onChatRead);
+    socket.on('chat:typing', onChatTyping);
 
     const heartbeat = window.setInterval(() => {
       if (socket.connected) {
@@ -197,6 +217,9 @@ export function useRealtimeBridge() {
       socket.off('call:participant-joined', onCallParticipantChange);
       socket.off('call:participant-left', onCallParticipantChange);
       socket.off('notification:new', onNotification);
+      socket.off('chat:message', onChatMessage);
+      socket.off('chat:read', onChatRead);
+      socket.off('chat:typing', onChatTyping);
     };
   }, [isAuthenticated, user, queryClient, navigate, showNotification]);
 }

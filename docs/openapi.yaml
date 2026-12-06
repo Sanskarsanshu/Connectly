@@ -276,3 +276,48 @@ paths:
       responses:
         '200':
           description: Webhook processed
+  /chat/conversations:
+    get:
+      summary: List accepted contacts with last message preview and unread counts
+      responses:
+        '200':
+          description: Conversation list and total unread count
+  /chat/{userId}/messages:
+    get:
+      summary: List message history with an accepted contact
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Paginated chat messages
+        '403':
+          description: Not an accepted contact or blocked
+    post:
+      summary: Send a direct message to an accepted contact
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '201':
+          description: Message created and delivered via Socket.IO
+        '403':
+          description: Not an accepted contact or blocked
+  /chat/{userId}/read:
+    post:
+      summary: Mark incoming messages from a contact as read
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Messages marked read

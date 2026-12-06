@@ -52,3 +52,10 @@ export const tokenRateLimiter = makeLimiter(
   'RATE_LIMITED',
   'Too many media token requests. Please wait a moment.',
 );
+
+export const chatRateLimiter = makeLimiter(
+  60 * 1000,
+  60,
+  'RATE_LIMITED',
+  'You are sending messages too quickly. Please wait a moment.',
+);

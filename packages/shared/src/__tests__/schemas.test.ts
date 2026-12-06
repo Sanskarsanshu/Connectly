@@ -4,6 +4,7 @@ import {
   createCallSchema,
   updateProfileSchema,
   respondContactRequestSchema,
+  sendMessageSchema,
 } from '../index.js';
 
 describe('@connectly/shared schemas', () => {
@@ -70,5 +71,12 @@ describe('@connectly/shared schemas', () => {
   it('validates contact request responses', () => {
     expect(respondContactRequestSchema.safeParse({ action: 'accept' }).success).toBe(true);
     expect(respondContactRequestSchema.safeParse({ action: 'block' }).success).toBe(false);
+  });
+
+  it('validates chat messages and trims whitespace', () => {
+    const valid = sendMessageSchema.parse({ body: '  Hello there!  ' });
+    expect(valid.body).toBe('Hello there!');
+    expect(sendMessageSchema.safeParse({ body: '   ' }).success).toBe(false);
+    expect(sendMessageSchema.safeParse({ body: 'x'.repeat(2001) }).success).toBe(false);
   });
 });

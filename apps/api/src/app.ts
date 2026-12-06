@@ -17,6 +17,7 @@ import { requestIdMiddleware } from './middleware/requestId.js';
 import { authRouter } from './modules/auth/authRoutes.js';
 import { callsRouter } from './modules/calls/callRoutes.js';
 import { webhookRouter } from './modules/calls/webhookRoutes.js';
+import { chatRouter } from './modules/chat/chatRoutes.js';
 import { blocksRouter } from './modules/contacts/blocksRoutes.js';
 import { contactsRouter } from './modules/contacts/contactsRoutes.js';
 import { usersRouter } from './modules/users/usersRoutes.js';
@@ -111,6 +112,7 @@ export function createApp(): Express {
   app.use('/api/v1/contacts', contactsRouter);
   app.use('/api/v1/blocks', blocksRouter);
   app.use('/api/v1/calls', callsRouter);
+  app.use('/api/v1/chat', chatRouter);
 
   const webDistPath = path.resolve(__dirname, '../../web/dist');
   const webIndexHtml = path.join(webDistPath, 'index.html');

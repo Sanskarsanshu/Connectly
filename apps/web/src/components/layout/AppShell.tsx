@@ -4,6 +4,7 @@ import {
   AlertTriangle,
   History,
   Home,
+  MessageSquare,
   Settings,
   ShieldCheck,
   User,
@@ -11,7 +12,7 @@ import {
   Video,
 } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
-import { contactsApi } from '@/lib/api';
+import { chatApi, contactsApi } from '@/lib/api';
 import { useAuth } from '@/features/auth/useAuth';
 import { useRealtimeBridge } from '@/features/presence/useRealtimeBridge';
 import { IncomingCallModal } from '@/features/calls/IncomingCallModal';
@@ -31,7 +32,14 @@ export const AppShell: React.FC = () => {
     enabled: Boolean(user),
   });
 
+  const { data: chatData } = useQuery({
+    queryKey: ['chat', 'conversations'],
+    queryFn: () => chatApi.listConversations(),
+    enabled: Boolean(user),
+  });
+
   const pendingIncomingCount = requestsData?.incoming.length ?? 0;
+  const totalUnreadMessages = chatData?.totalUnread ?? 0;
 
   const navItems = [
     { to: '/', label: 'Home', icon: Home, end: true },
@@ -40,6 +48,12 @@ export const AppShell: React.FC = () => {
       label: 'Contacts',
       icon: Users,
       badge: pendingIncomingCount > 0 ? pendingIncomingCount : undefined,
+    },
+    {
+      to: '/chat',
+      label: 'Chat',
+      icon: MessageSquare,
+      badge: totalUnreadMessages > 0 ? totalUnreadMessages : undefined,
     },
     { to: '/calls', label: 'Calls', icon: History },
     { to: '/profile', label: 'Profile', icon: User },

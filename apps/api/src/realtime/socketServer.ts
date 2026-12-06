@@ -5,6 +5,7 @@ import {
   socketCallActionSchema,
   socketCallRespondSchema,
   socketPresenceVisibilitySchema,
+  socketTypingSchema,
   type ClientToServerEvents,
   type ServerToClientEvents,
 } from '@connectly/shared';
@@ -20,7 +21,11 @@ import {
   leaveCall,
   scheduleCallerDisconnectCheck,
 } from '../modules/calls/callService.js';
-import { getAcceptedContactIds, updateMyProfile } from '../modules/users/usersService.js';
+import {
+  getAcceptedContactIds,
+  getRelationshipBetween,
+  updateMyProfile,
+} from '../modules/users/usersService.js';
 import { ACCESS_COOKIE_NAME, parseCookieHeader } from '../utils/cookies.js';
 import { verifySocketOrAccessToken } from '../utils/tokens.js';
 import { presenceManager } from './presenceManager.js';
@@ -197,6 +202,20 @@ export function attachSocketServer(httpServer: HttpServer) {
         ack?.({ ok: true, call });
       } catch (err) {
         ack?.({ ok: false, error: err instanceof Error ? err.message : 'Failed to leave call' });
+      }
+    });
+
+    socket.on('chat:typing', async (payload) => {
+      try {
+        const parsed = socketTypingSchema.safeParse(payload);
+        if (!parsed.success) return;
+        const { recipientId, isTyping } = parsed.data;
+        if (recipientId === userId) return;
+        const rel = await getRelationshipBetween(userId, recipientId);
+        if (!rel || rel.status !== 'accepted') return;
+        io.to(`user:${recipientId}`).emit('chat:typing', { userId, isTyping });
+      } catch (err) {
+        logger.debug({ err, userId }, 'chat:typing failed');
       }
     });
 

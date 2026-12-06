@@ -5,6 +5,8 @@ import type {
   BlockedUserItem,
   CallDTO,
   CallHistoryQuery,
+  ChatConversationSummary,
+  ChatMessageDTO,
   ContactRequestItem,
   ContactSummary,
   CreateCallInput,
@@ -304,5 +306,33 @@ export const callsApi = {
   },
   getToken(callId: string) {
     return request<LiveKitTokenDTO>(`/calls/${callId}/token`, { method: 'POST' });
+  },
+};
+
+export const chatApi = {
+  listConversations() {
+    return request<{ conversations: ChatConversationSummary[]; totalUnread: number }>(
+      '/chat/conversations',
+    );
+  },
+  listMessages(userId: string, opts: { before?: string; limit?: number } = {}) {
+    const params = new URLSearchParams();
+    if (opts.before) params.set('before', opts.before);
+    if (opts.limit) params.set('limit', String(opts.limit));
+    const qs = params.toString();
+    return request<{ messages: ChatMessageDTO[]; hasMore: boolean }>(
+      `/chat/${userId}/messages${qs ? `?${qs}` : ''}`,
+    );
+  },
+  sendMessage(userId: string, body: string) {
+    return request<{ message: ChatMessageDTO }>(`/chat/${userId}/messages`, {
+      method: 'POST',
+      body: JSON.stringify({ body }),
+    });
+  },
+  markRead(userId: string) {
+    return request<{ updatedCount: number; readAt: string }>(`/chat/${userId}/read`, {
+      method: 'POST',
+    });
   },
 };

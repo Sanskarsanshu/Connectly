@@ -369,4 +369,74 @@ describe('Connectly API integration & security', () => {
 
     sockA2.disconnect();
   });
+
+  it('enforces contact-only chat, delivers realtime messages & read receipts, and blocks chat after block', async () => {
+    const alice = await createAuthedClient('Alice', 'alice@test.local');
+    const bob = await createAuthedClient('Bob', 'bob@test.local');
+
+    // Non-contacts cannot send or read chat messages
+    const unauthSend = await alice.agent
+      .post(`/api/v1/chat/${bob.userId}/messages`)
+      .set('X-CSRF-Token', alice.csrfToken)
+      .send({ body: 'Hi Bob' });
+    expect(unauthSend.status).toBe(403);
+
+    const unauthList = await alice.agent.get(`/api/v1/chat/${bob.userId}/messages`);
+    expect(unauthList.status).toBe(403);
+
+    // Connect Alice <-> Bob
+    const reqRes = await alice.agent
+      .post('/api/v1/contacts/requests')
+      .set('X-CSRF-Token', alice.csrfToken)
+      .send({ recipientId: bob.userId });
+    await bob.agent
+      .patch(`/api/v1/contacts/requests/${reqRes.body.data.request.id}`)
+      .set('X-CSRF-Token', bob.csrfToken)
+      .send({ action: 'accept' });
+
+    const sockB = await connectTestSocket(bob.cookieHeader);
+    const incomingPromise = new Promise<{ message: { body: string; senderId: string } }>(
+      (resolve) => {
+        sockB.once('chat:message', (payload) => resolve(payload));
+      },
+    );
+
+    const sendRes = await alice.agent
+      .post(`/api/v1/chat/${bob.userId}/messages`)
+      .set('X-CSRF-Token', alice.csrfToken)
+      .send({ body: 'Hello Bob!' });
+    expect(sendRes.status).toBe(201);
+    expect(sendRes.body.data.message.body).toBe('Hello Bob!');
+
+    const received = await incomingPromise;
+    expect(received.message.body).toBe('Hello Bob!');
+    expect(received.message.senderId).toBe(alice.userId);
+
+    // Bob sees 1 unread in conversations, reads thread, unread clears
+    const convBefore = await bob.agent.get('/api/v1/chat/conversations');
+    expect(convBefore.status).toBe(200);
+    expect(convBefore.body.data.totalUnread).toBe(1);
+
+    const readRes = await bob.agent
+      .post(`/api/v1/chat/${alice.userId}/read`)
+      .set('X-CSRF-Token', bob.csrfToken);
+    expect(readRes.status).toBe(200);
+    expect(readRes.body.data.updatedCount).toBe(1);
+
+    const convAfter = await bob.agent.get('/api/v1/chat/conversations');
+    expect(convAfter.body.data.totalUnread).toBe(0);
+
+    // After Alice blocks Bob, neither can message the other
+    await alice.agent
+      .post(`/api/v1/blocks/${bob.userId}`)
+      .set('X-CSRF-Token', alice.csrfToken);
+
+    const blockedSend = await bob.agent
+      .post(`/api/v1/chat/${alice.userId}/messages`)
+      .set('X-CSRF-Token', bob.csrfToken)
+      .send({ body: 'Can you see this?' });
+    expect(blockedSend.status).toBe(403);
+
+    sockB.disconnect();
+  });
 });
