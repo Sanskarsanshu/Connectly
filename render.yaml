@@ -3,10 +3,12 @@ services:
     name: connectly
     runtime: node
     plan: free
-    buildCommand: pnpm install --frozen-lockfile && pnpm build && pnpm check:secrets
+    buildCommand: NODE_ENV=development MONGOMS_DISABLE_POSTINSTALL=1 pnpm install --frozen-lockfile --prod=false && pnpm build && pnpm check:secrets
     startCommand: pnpm --filter @connectly/api start
     healthCheckPath: /api/v1/health
     envVars:
+      - key: NODE_VERSION
+        value: "22"
       - key: NODE_ENV
         value: production
       - key: SERVE_WEB_DIST
